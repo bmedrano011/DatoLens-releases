@@ -50,6 +50,7 @@ If you ever see **"This beta build has expired"**, a newer build may already be 
    - **File Path Verification:** native or text paths that don't point to a real file.
    - **Standard DAT QC:** structural problems in a DAT file.
    - **Relativity Load File Check:** problems that would stop a Relativity import.
+   - **Image Load Check:** checks a production's Opticon (.opt) image load file against the begin and end numbers, and that every image file exists.
 
    You can also build your own custom rules.
 5. **Records.** Browse every record in a grid. Search, tag records, and change fields in bulk. Bulk changes can be previewed first and undone.
