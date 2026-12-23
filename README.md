@@ -9,7 +9,7 @@ DatoLens is a Windows desktop app that loads, checks, fixes and exports e-discov
 ## Install
 
 1. Open **Releases** on this page and download `DatoLens-Setup-<version>.exe` from the newest release.
-2. Run it. It installs for your Windows user only, so **no administrator rights are needed**.
+2. Run it. When it asks who to install for, choose **Only for me**: that needs **no administrator rights**. (*Anyone who uses this computer* installs into Program Files and asks for an administrator.)
 3. Windows will show **"Windows protected your PC"**. That's because early-access builds aren't code-signed yet. Click **More info**, then **Run anyway**. You'll see this once, at first install.
 
 You need Windows 10 or 11.
@@ -39,9 +39,9 @@ If you ever see **"This beta build has expired"**, a newer build may already be 
    - DAT, in the Concordance/Relativity standard layout (þ quotes, DC4 between fields);
    - CSV, TSV, or a file with any other delimiter.
 
-   UTF-8 and ANSI (Windows-1252) files are detected automatically. Check the preview, then click **Load into project**. You can append more files to the same project later.
-3. **Dashboard.** See your data's quality at a glance: a quality score, a production-readiness checklist and field warnings.
-4. **Validate.** Pick the checks you want and click **Run validation**:
+   UTF-8 and ANSI (Windows-1252) files are detected automatically. Check the preview, then click **Load into project**. When it finishes you'll see a data quality score, a production-readiness checklist and field warnings. You can append more files to the same project later. ([Loading files](guides/load.md))
+3. **Dashboard.** See your data's quality at a glance: record and field counts, completeness by field, and the anomalies found when it loaded. ([Dashboard](guides/dashboard.md)) To fix a field's type or name, use **Fields**. ([Fields](guides/fields.md))
+4. **Validate.** Pick the checks you want and click **Run validation** ([Validate](guides/validate.md)):
    - **Bates Number Gaps:** missing numbers in a Bates range.
    - **Bates Number Duplicates:** the same Bates number on more than one record.
    - **Date Consistency:** dates in mixed formats, or that don't parse.
@@ -53,9 +53,34 @@ If you ever see **"This beta build has expired"**, a newer build may already be 
    - **Image Load Check:** checks a production's Opticon (.opt) image load file against the begin and end numbers, and that every image file exists.
 
    You can also build your own custom rules.
-5. **Records.** Browse every record in a grid. Search, tag records, and change fields in bulk. Bulk changes can be previewed first and undone.
-6. **Export.** Export a DAT or CSV, including productions with Bates ranges. The privilege safeguard stops privileged records leaving by mistake. Click **Export**, then **Confirm export**.
-7. **Reports.** Generate a Validation Summary, Audit Trail, Gap / Duplicate, Comparison or Email Analysis report, as PDF, HTML, CSV or JSON. Pick a report and click **Generate**.
+5. **Records.** Browse every record in a grid. Search, tag records, and change fields in bulk. Bulk changes can be previewed first and undone. ([Records](guides/records.md))
+6. **Export.** Export a DAT or CSV, including productions with Bates ranges. The privilege safeguard stops privileged records leaving by mistake. Click **Export**, then **Confirm export**. ([Export](guides/export.md))
+7. **Reports.** Generate a Validation Summary, Audit Trail, Gap / Duplicate, Comparison or Email Analysis report, as PDF, HTML, CSV or JSON. Pick a report and click **Generate**. ([Reports](guides/reports.md))
+
+## User guides
+
+Each page of the app has its own guide:
+
+| Guide | Covers |
+|---|---|
+| [Loading files](guides/load.md) | Formats, the DAT layout, encodings, appending, cancelling, and the quality results after a load |
+| [Dashboard](guides/dashboard.md) | The quality summary of your data |
+| [Fields](guides/fields.md) | Field types, adding, renaming, deleting and restoring fields |
+| [Records](guides/records.md) | The grid, finding and selecting records, the detail panel and the right-click menu |
+| [Search](guides/search.md) | Advanced search, wildcards, regex, date ranges, saved, combined and recent searches |
+| [Tagging](guides/tagging.md) | Applying, filtering by and managing tags |
+| [Bulk operations](guides/bulk-operations.md) | Changing a field across many records, previewing and undoing |
+| [Calculated fields](guides/calculated-fields.md) | Building values from a template of fields |
+| [Validate](guides/validate.md) | The nine checks, including the Image Load Check, acknowledging issues and custom rules |
+| [Export](guides/export.md) | Load files, productions, the privilege safeguard and the manifest |
+| [Reports](guides/reports.md) | The five reports and the Validation Summary verdict |
+| [Keyboard shortcuts](guides/keyboard-shortcuts.md) | |
+
+### Common workflows
+
+- **QC a production you received:** [load](guides/load.md) the DAT → run **Run Suite** and the **Image Load Check** on [Validate](guides/validate.md) → [acknowledge](guides/validate.md#acknowledging-issues) what's expected → generate a **Validation Summary** ([Reports](guides/reports.md#validation-summary)).
+- **Clean up fields before producing:** fix types on [Fields](guides/fields.md) → [normalize dates](guides/bulk-operations.md#normalizing-dates) or [find and replace](guides/bulk-operations.md#find--replace) → re-run the checks → [compare](guides/reports.md#comparison) against your last summary.
+- **Make a production:** [find](guides/search.md) and [tag](guides/tagging.md) the documents → [export](guides/export.md) them as a production with Bates numbers → keep the manifest and the [Audit Trail](guides/reports.md#audit-trail) report with it.
 
 ## Tips
 
@@ -77,6 +102,7 @@ Your feedback is the point of this beta. Please send anything that's broken, con
 - Windows only.
 - The installer isn't code-signed yet, hence the SmartScreen step under Install.
 - There's no Settings page yet.
+- The Dashboard's **Duplicates** figure shows N/A. Use the duplicate checks on Validate instead.
 - Every feature is switched on. There are no paid plans or license keys in the beta.
 - The Email Analysis report is a file, not an interactive view.
 - In the Records grid, paging very deep (past about page 4,000 in a 500,000-record project) gets slow.
